@@ -30,3 +30,4 @@ Multi-page Next.js portal deployed to Vercel. Connected to the shared Supabase p
 - Magic link via Supabase `signInWithOtp` (no passwords)
 - Admin routes probe `/api/admin` — service-role checks `admin_emails` table
 - Owners are RLS-scoped: they only see properties where `owner_email = auth.jwt() ->> 'email'`
+
