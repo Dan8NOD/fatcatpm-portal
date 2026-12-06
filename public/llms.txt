@@ -1,6 +1,6 @@
 # FatCat Property Management
 
-> FatCat PM manages residential properties for out-of-state owners in Chicago and the Midwest. Owners get a portal with their properties, weekly reports, and a maintenance ticket system. Owner login: magic-link (no password). Admin login: email in the admin_emails table.
+> FatCat PM is launching soon and is not yet offering services. This is its owner portal software, in development: owners get a portal with their properties, weekly reports, and a maintenance ticket system. Owner login: magic-link (no password). Admin login: email in the admin_emails table.
 
 ## Key URLs
 - Marketing site: https://fatcatpm.com
@@ -9,7 +9,7 @@
 - Admin dashboard: https://portal-fatcatpm.vercel.app/admin
 
 ## What this is
-- Property management company, residential only
+- Owner portal for a residential property management company (launching soon)
 - Weekly owner reports with rent/expense totals and work orders
 - Photo attachments on reports via Supabase storage
 - Email digest to owner on every new report (via Resend)
