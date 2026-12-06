@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 
-const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iubxycckgrplbpdbncfk.supabase.co', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_L92hXORLG-Df4WiZxVq-6Q_X3AB47yl');
 const C = { bg: '#0a0a0c', panel: '#14141a', line: '#26262e', text: '#f4f1ea', muted: '#8e8a7d', gold: '#d4a853' };
 
 export default function ReportsPage() {
