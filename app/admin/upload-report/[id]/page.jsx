@@ -74,18 +74,13 @@ export default function UploadReport() {
     });
     if (r.error) setMsg('Error: ' + r.error.message);
     else {
-      // ponytail: fire-and-forget email digest — don't block save on Resend
+      // ponytail: fire-and-forget email digest — don't block save on Resend.
+      // Server looks up the owner and report by id; only the admin session is sent.
+      const { data: { session } } = await sb.auth.getSession();
       fetch('/api/notify-report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          owner_email: property?.owner_email,
-          property_address: property?.address,
-          week_of: form.week_of,
-          net,
-          notes: form.notes,
-          photos_count: urls.length,
-        }),
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (session?.access_token || '') },
+        body: JSON.stringify({ report_id: r.data?.[0]?.id }),
       }).catch(() => {});
       setMsg(`✓ Report saved with ${urls.length} photo${urls.length === 1 ? '' : 's'}. Email sent to ${property?.owner_email}.`);
     }
